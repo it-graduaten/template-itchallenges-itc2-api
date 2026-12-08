@@ -8,7 +8,7 @@ De API ondersteunt het beheer van een sportclub, met onder andere sporten, leden
 2. **Endpoints aanpassen of toevoegen**: wijzig bestaande endpoints en/of voeg nieuwe endpoints toe.
 3. **Endpoints testen**: schrijf tests voor de bestaande endpoints en de endpoints die je aanpast of toevoegt.
 
-De opdracht start met deel 1. De komende 2 weken wordt ze stapsgewijs uitgebreid met deel 2 en deel 3. Hieronder staat per deel wat er van je verwacht wordt.
+De opdracht start met deel 1. De komende 2 weken wordt ze stapsgewijs uitgebreid met deel 2 en deel 3. Hieronder staat per deel wat er van je verwacht wordt. Hieronder vind je een overzicht met alle delen en wat je kan verwachten per onderdeel. Details over deel 2 en 3 zullen via canvas volgende weken gedeeld worden. 
 
 ### Deel 1: bestaande code doornemen en refactoren
 
