@@ -13,7 +13,7 @@ public class Trainingsdeelname
 
     public Aanwezigheidsstatus Aanwezigheidsstatus { get; set; }
 
-    public Training Training { get; set; } = null!;
+    public Training? Training { get; set; } = null!;
 
-    public Lid Lid { get; set; } = null!;
+    public Lid? Lid { get; set; } = null!;
 }

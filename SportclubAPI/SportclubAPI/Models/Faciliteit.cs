@@ -10,5 +10,5 @@ public class Faciliteit
 
     public int Capaciteit { get; set; }
 
-    public ICollection<Training> Trainingen { get; set; } = new List<Training>();
+    public ICollection<Training>? Trainingen { get; set; } = new List<Training>();
 }

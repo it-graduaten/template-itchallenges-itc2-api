@@ -42,7 +42,8 @@ public class SportclubAPIContext : DbContext
 
             entity.HasOne(lid => lid.Lidmaatschapsformule)
                 .WithMany(formule => formule.Leden)
-                .HasForeignKey(lid => lid.FormuleId);
+                .HasForeignKey(lid => lid.FormuleId)
+                .OnDelete(DeleteBehavior.Restrict);
 
             entity.HasData(
                 new Lid
@@ -138,11 +139,13 @@ public class SportclubAPIContext : DbContext
 
             entity.HasOne(team => team.Sport)
                 .WithMany(sport => sport.Teams)
-                .HasForeignKey(team => team.SportId);
+                .HasForeignKey(team => team.SportId)
+                .OnDelete(DeleteBehavior.Restrict);
 
             entity.HasOne(team => team.Coach)
                 .WithMany(coach => coach.Teams)
-                .HasForeignKey(team => team.CoachId);
+                .HasForeignKey(team => team.CoachId)
+                .OnDelete(DeleteBehavior.Restrict);
 
             entity.HasData(
                 new Team { Id = 1, Naam = "Dames A", SportId = 1, CoachId = 1 },
@@ -168,11 +171,13 @@ public class SportclubAPIContext : DbContext
 
             entity.HasOne(lidmaatschap => lidmaatschap.Lid)
                 .WithMany(lid => lid.Teamlidmaatschappen)
-                .HasForeignKey(lidmaatschap => lidmaatschap.LidId);
+                .HasForeignKey(lidmaatschap => lidmaatschap.LidId)
+                .OnDelete(DeleteBehavior.Restrict);
 
             entity.HasOne(lidmaatschap => lidmaatschap.Team)
                 .WithMany(team => team.Teamlidmaatschappen)
-                .HasForeignKey(lidmaatschap => lidmaatschap.TeamId);
+                .HasForeignKey(lidmaatschap => lidmaatschap.TeamId)
+                .OnDelete(DeleteBehavior.Restrict);
 
             entity.HasData(
                 new Teamlidmaatschap { LidId = 1, TeamId = 2, LidSinds = new DateOnly(2026, 9, 1) },
@@ -221,15 +226,18 @@ public class SportclubAPIContext : DbContext
 
             entity.HasOne(training => training.Team)
                 .WithMany(team => team.Trainingen)
-                .HasForeignKey(training => training.TeamId);
+                .HasForeignKey(training => training.TeamId)
+                .OnDelete(DeleteBehavior.Restrict);
 
             entity.HasOne(training => training.Coach)
                 .WithMany(coach => coach.Trainingen)
-                .HasForeignKey(training => training.CoachId);
+                .HasForeignKey(training => training.CoachId)
+                .OnDelete(DeleteBehavior.Restrict);
 
             entity.HasOne(training => training.Faciliteit)
                 .WithMany(faciliteit => faciliteit.Trainingen)
-                .HasForeignKey(training => training.FaciliteitId);
+                .HasForeignKey(training => training.FaciliteitId)
+                .OnDelete(DeleteBehavior.Restrict);
 
             entity.HasData(
                 new Training
@@ -284,11 +292,13 @@ public class SportclubAPIContext : DbContext
 
             entity.HasOne(deelname => deelname.Training)
                 .WithMany(training => training.Trainingsdeelnames)
-                .HasForeignKey(deelname => deelname.TrainingId);
+                .HasForeignKey(deelname => deelname.TrainingId)
+                .OnDelete(DeleteBehavior.Restrict);
 
             entity.HasOne(deelname => deelname.Lid)
                 .WithMany(lid => lid.Trainingsdeelnames)
-                .HasForeignKey(deelname => deelname.LidId);
+                .HasForeignKey(deelname => deelname.LidId)
+                .OnDelete(DeleteBehavior.Restrict);
 
             entity.HasData(
                 new Trainingsdeelname
@@ -387,11 +397,13 @@ public class SportclubAPIContext : DbContext
 
             entity.HasOne(betaling => betaling.Lid)
                 .WithMany(lid => lid.Betalingen)
-                .HasForeignKey(betaling => betaling.LidId);
+                .HasForeignKey(betaling => betaling.LidId)
+                .OnDelete(DeleteBehavior.Restrict);
 
             entity.HasOne(betaling => betaling.Formule)
                 .WithMany(formule => formule.Betalingen)
-                .HasForeignKey(betaling => betaling.FormuleId);
+                .HasForeignKey(betaling => betaling.FormuleId)
+                .OnDelete(DeleteBehavior.Restrict);
 
             entity.HasData(
                 new Betaling

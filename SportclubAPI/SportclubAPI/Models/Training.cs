@@ -20,11 +20,11 @@ public class Training
 
     public Trainingsstatus Status { get; set; }
 
-    public Team Team { get; set; } = null!;
+    public Team? Team { get; set; } = null!;
 
-    public Coach Coach { get; set; } = null!;
+    public Coach? Coach { get; set; } = null!;
 
-    public Faciliteit Faciliteit { get; set; } = null!;
+    public Faciliteit? Faciliteit { get; set; } = null!;
 
-    public ICollection<Trainingsdeelname> Trainingsdeelnames { get; set; } = new List<Trainingsdeelname>();
+    public ICollection<Trainingsdeelname>? Trainingsdeelnames { get; set; } = new List<Trainingsdeelname>();
 }

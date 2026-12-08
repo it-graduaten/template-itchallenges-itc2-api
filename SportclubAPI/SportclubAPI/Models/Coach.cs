@@ -8,7 +8,7 @@ public class Coach
 
     public string Email { get; set; } = string.Empty;
 
-    public ICollection<Team> Teams { get; set; } = new List<Team>();
+    public ICollection<Team>? Teams { get; set; } = new List<Team>();
 
-    public ICollection<Training> Trainingen { get; set; } = new List<Training>();
+    public ICollection<Training>? Trainingen { get; set; } = new List<Training>();
 }

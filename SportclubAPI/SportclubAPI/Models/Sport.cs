@@ -8,5 +8,5 @@ public class Sport
 
     public string? Beschrijving { get; set; }
 
-    public ICollection<Team> Teams { get; set; } = new List<Team>();
+    public ICollection<Team>? Teams { get; set; } = new List<Team>();
 }

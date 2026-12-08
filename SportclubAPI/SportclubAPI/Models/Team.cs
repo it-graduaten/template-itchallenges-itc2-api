@@ -14,7 +14,7 @@ public class Team
 
     public Coach Coach { get; set; } = null!;
 
-    public ICollection<Teamlidmaatschap> Teamlidmaatschappen { get; set; } = new List<Teamlidmaatschap>();
+    public ICollection<Teamlidmaatschap>? Teamlidmaatschappen { get; set; } = new List<Teamlidmaatschap>();
 
-    public ICollection<Training> Trainingen { get; set; } = new List<Training>();
+    public ICollection<Training>? Trainingen { get; set; } = new List<Training>();
 }

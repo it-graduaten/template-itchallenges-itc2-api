@@ -12,5 +12,5 @@ public class Lidmaatschapsformule
 
     public ICollection<Lid> Leden { get; set; } = new List<Lid>();
 
-    public ICollection<Betaling> Betalingen { get; set; } = new List<Betaling>();
+    public ICollection<Betaling>? Betalingen { get; set; } = new List<Betaling>();
 }

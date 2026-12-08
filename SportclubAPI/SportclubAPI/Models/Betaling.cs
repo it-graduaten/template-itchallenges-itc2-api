@@ -15,7 +15,7 @@ public class Betaling
 
     public string Referentie { get; set; } = string.Empty;
 
-    public Lid Lid { get; set; } = null!;
+    public Lid? Lid { get; set; } = null!;
 
-    public Lidmaatschapsformule Formule { get; set; } = null!;
+    public Lidmaatschapsformule? Formule { get; set; } = null!;
 }

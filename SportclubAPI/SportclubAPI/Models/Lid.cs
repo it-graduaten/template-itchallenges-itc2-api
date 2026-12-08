@@ -16,11 +16,11 @@ public class Lid
     /// <summary>De laatste geldige kalenderdag, volgens de lokale clubdatum.</summary>
     public DateOnly GeldigTot { get; set; }
 
-    public Lidmaatschapsformule Lidmaatschapsformule { get; set; } = null!;
+    public Lidmaatschapsformule? Lidmaatschapsformule { get; set; } = null!;
 
-    public ICollection<Teamlidmaatschap> Teamlidmaatschappen { get; set; } = new List<Teamlidmaatschap>();
+    public ICollection<Teamlidmaatschap>? Teamlidmaatschappen { get; set; } = new List<Teamlidmaatschap>();
 
-    public ICollection<Trainingsdeelname> Trainingsdeelnames { get; set; } = new List<Trainingsdeelname>();
+    public ICollection<Trainingsdeelname>? Trainingsdeelnames { get; set; } = new List<Trainingsdeelname>();
 
-    public ICollection<Betaling> Betalingen { get; set; } = new List<Betaling>();
+    public ICollection<Betaling>? Betalingen { get; set; } = new List<Betaling>();
 }
