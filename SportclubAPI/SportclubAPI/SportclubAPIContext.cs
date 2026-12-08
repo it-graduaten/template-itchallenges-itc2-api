@@ -40,8 +40,8 @@ public class SportclubAPIContext : DbContext
             entity.Property(lid => lid.Naam).IsRequired();
             entity.Property(lid => lid.Email).IsRequired();
 
-            entity.HasOne<Lidmaatschapsformule>()
-                .WithMany()
+            entity.HasOne(lid => lid.Lidmaatschapsformule)
+                .WithMany(formule => formule.Leden)
                 .HasForeignKey(lid => lid.FormuleId);
 
             entity.HasData(
@@ -136,12 +136,12 @@ public class SportclubAPIContext : DbContext
             entity.HasKey(team => team.Id);
             entity.Property(team => team.Naam).IsRequired();
 
-            entity.HasOne<Sport>()
-                .WithMany()
+            entity.HasOne(team => team.Sport)
+                .WithMany(sport => sport.Teams)
                 .HasForeignKey(team => team.SportId);
 
-            entity.HasOne<Coach>()
-                .WithMany()
+            entity.HasOne(team => team.Coach)
+                .WithMany(coach => coach.Teams)
                 .HasForeignKey(team => team.CoachId);
 
             entity.HasData(
@@ -166,12 +166,12 @@ public class SportclubAPIContext : DbContext
         {
             entity.HasKey(lidmaatschap => new { lidmaatschap.LidId, lidmaatschap.TeamId });
 
-            entity.HasOne<Lid>()
-                .WithMany()
+            entity.HasOne(lidmaatschap => lidmaatschap.Lid)
+                .WithMany(lid => lid.Teamlidmaatschappen)
                 .HasForeignKey(lidmaatschap => lidmaatschap.LidId);
 
-            entity.HasOne<Team>()
-                .WithMany()
+            entity.HasOne(lidmaatschap => lidmaatschap.Team)
+                .WithMany(team => team.Teamlidmaatschappen)
                 .HasForeignKey(lidmaatschap => lidmaatschap.TeamId);
 
             entity.HasData(
@@ -219,16 +219,16 @@ public class SportclubAPIContext : DbContext
         {
             entity.HasKey(training => training.Id);
 
-            entity.HasOne<Team>()
-                .WithMany()
+            entity.HasOne(training => training.Team)
+                .WithMany(team => team.Trainingen)
                 .HasForeignKey(training => training.TeamId);
 
-            entity.HasOne<Coach>()
-                .WithMany()
+            entity.HasOne(training => training.Coach)
+                .WithMany(coach => coach.Trainingen)
                 .HasForeignKey(training => training.CoachId);
 
-            entity.HasOne<Faciliteit>()
-                .WithMany()
+            entity.HasOne(training => training.Faciliteit)
+                .WithMany(faciliteit => faciliteit.Trainingen)
                 .HasForeignKey(training => training.FaciliteitId);
 
             entity.HasData(
@@ -282,12 +282,12 @@ public class SportclubAPIContext : DbContext
         {
             entity.HasKey(deelname => new { deelname.TrainingId, deelname.LidId });
 
-            entity.HasOne<Training>()
-                .WithMany()
+            entity.HasOne(deelname => deelname.Training)
+                .WithMany(training => training.Trainingsdeelnames)
                 .HasForeignKey(deelname => deelname.TrainingId);
 
-            entity.HasOne<Lid>()
-                .WithMany()
+            entity.HasOne(deelname => deelname.Lid)
+                .WithMany(lid => lid.Trainingsdeelnames)
                 .HasForeignKey(deelname => deelname.LidId);
 
             entity.HasData(
@@ -385,12 +385,12 @@ public class SportclubAPIContext : DbContext
             entity.Property(betaling => betaling.Referentie).IsRequired();
             entity.HasIndex(betaling => betaling.Referentie).IsUnique();
 
-            entity.HasOne<Lid>()
-                .WithMany()
+            entity.HasOne(betaling => betaling.Lid)
+                .WithMany(lid => lid.Betalingen)
                 .HasForeignKey(betaling => betaling.LidId);
 
-            entity.HasOne<Lidmaatschapsformule>()
-                .WithMany()
+            entity.HasOne(betaling => betaling.Formule)
+                .WithMany(formule => formule.Betalingen)
                 .HasForeignKey(betaling => betaling.FormuleId);
 
             entity.HasData(

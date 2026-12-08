@@ -12,4 +12,8 @@ public class Trainingsdeelname
     public Inschrijfstatus Inschrijfstatus { get; set; }
 
     public Aanwezigheidsstatus Aanwezigheidsstatus { get; set; }
+
+    public Training Training { get; set; } = null!;
+
+    public Lid Lid { get; set; } = null!;
 }

@@ -1,6 +1,136 @@
 @SportclubAPI_HostAddress = http://localhost:5031
 
-GET {{SportclubAPI_HostAddress}}/weatherforecast/
+# Pas deze IDs aan als de database andere gegenereerde IDs teruggeeft.
+@NieuwSportId = 3
+@NieuwLidId = 8
+@NieuwTrainingId = 5
+
+### Sporten - alle sporten ophalen
+GET {{SportclubAPI_HostAddress}}/api/sporten
 Accept: application/json
 
-###
+### Sporten - één sport ophalen
+GET {{SportclubAPI_HostAddress}}/api/sporten/1
+Accept: application/json
+
+### Sporten - sport aanmaken
+POST {{SportclubAPI_HostAddress}}/api/sporten
+Content-Type: application/json
+
+{
+  "naam": "Korfbal",
+  "beschrijving": "Een teamsport met een korf."
+}
+
+### Sporten - aangemaakte sport ophalen
+GET {{SportclubAPI_HostAddress}}/api/sporten/{{NieuwSportId}}
+Accept: application/json
+
+### Sporten - aangemaakte sport wijzigen
+PUT {{SportclubAPI_HostAddress}}/api/sporten/{{NieuwSportId}}
+Content-Type: application/json
+
+{
+  "naam": "Korfbal",
+  "beschrijving": "Korfbal voor jeugd en volwassenen."
+}
+
+### Sporten - aangemaakte sport verwijderen
+DELETE {{SportclubAPI_HostAddress}}/api/sporten/{{NieuwSportId}}
+Accept: application/json
+
+### Leden - alle leden ophalen
+GET {{SportclubAPI_HostAddress}}/api/leden
+Accept: application/json
+
+### Leden - één lid ophalen
+GET {{SportclubAPI_HostAddress}}/api/leden/1
+Accept: application/json
+
+### Leden - lid registreren
+POST {{SportclubAPI_HostAddress}}/api/leden
+Content-Type: application/json
+
+{
+  "naam": "Lina Claes",
+  "email": "lina.claes@example.org",
+  "formuleId": 1,
+  "geldigVanaf": "2027-02-08",
+  "geldigTot": "2028-02-07"
+}
+
+### Leden - geregistreerd lid ophalen
+GET {{SportclubAPI_HostAddress}}/api/leden/{{NieuwLidId}}
+Accept: application/json
+
+### Teamleden - leden van team ophalen
+GET {{SportclubAPI_HostAddress}}/api/teams/1/leden
+Accept: application/json
+
+### Teamleden - lid aan team toevoegen
+POST {{SportclubAPI_HostAddress}}/api/teams/1/leden
+Content-Type: application/json
+
+{
+  "lidId": 1,
+  "lidSinds": "2027-02-08"
+}
+
+### Teamleden - lid uit team verwijderen
+DELETE {{SportclubAPI_HostAddress}}/api/teams/1/leden/1
+Accept: application/json
+
+### Teams - vaste coach ophalen
+GET {{SportclubAPI_HostAddress}}/api/teams/1/coach
+Accept: application/json
+
+### Teams - vaste coach wijzigen
+PUT {{SportclubAPI_HostAddress}}/api/teams/1/coach
+Content-Type: application/json
+
+{
+  "coachId": 2
+}
+
+### Coaches - alle coaches ophalen
+GET {{SportclubAPI_HostAddress}}/api/coaches
+Accept: application/json
+
+### Coaches - coach registreren
+POST {{SportclubAPI_HostAddress}}/api/coaches
+Content-Type: application/json
+
+{
+  "naam": "Ada Smet",
+  "email": "ada.smet@example.org"
+}
+
+### Trainingen - training plannen
+POST {{SportclubAPI_HostAddress}}/api/trainingen
+Content-Type: application/json
+
+{
+  "teamId": 1,
+  "coachId": 2,
+  "faciliteitId": 1,
+  "start": "2027-02-17T18:00:00Z",
+  "einde": "2027-02-17T19:00:00Z",
+  "capaciteit": 12
+}
+
+### Trainingen - geplande training wijzigen
+PUT {{SportclubAPI_HostAddress}}/api/trainingen/{{NieuwTrainingId}}
+Content-Type: application/json
+
+{
+  "teamId": 2,
+  "coachId": 3,
+  "faciliteitId": 3,
+  "start": "2027-02-19T18:00:00Z",
+  "einde": "2027-02-19T19:00:00Z",
+  "capaciteit": 12
+}
+
+### Trainingen - training annuleren
+POST {{SportclubAPI_HostAddress}}/api/trainingen/{{NieuwTrainingId}}/annuleren
+Accept: application/json

@@ -9,4 +9,6 @@ public class Faciliteit
     public string Locatie { get; set; } = string.Empty;
 
     public int Capaciteit { get; set; }
+
+    public ICollection<Training> Trainingen { get; set; } = new List<Training>();
 }

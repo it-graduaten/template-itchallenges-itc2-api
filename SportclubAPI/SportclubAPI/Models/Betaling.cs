@@ -14,4 +14,8 @@ public class Betaling
     public DateTime BetaaldOp { get; set; }
 
     public string Referentie { get; set; } = string.Empty;
+
+    public Lid Lid { get; set; } = null!;
+
+    public Lidmaatschapsformule Formule { get; set; } = null!;
 }
